@@ -8,7 +8,7 @@ export async function api(ruta, { metodo = 'GET', cuerpo } = {}) {
   try {
     r = await fetch(`${BASE}${ruta}`, {
       method: metodo,
-      headers: { 'Content-Type': 'application/json', ...(token.get() ? { Authorization: `Bearer ${token.get()}` } : {}) },
+      headers: { 'Content-Type': 'application/json', 'ngrok-skip-browser-warning': '1', ...(token.get() ? { Authorization: `Bearer ${token.get()}` } : {}) },
       body: cuerpo ? JSON.stringify(cuerpo) : undefined,
     });
   } catch {

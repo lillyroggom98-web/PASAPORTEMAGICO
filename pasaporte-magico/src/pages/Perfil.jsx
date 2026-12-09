@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import Encabezado from '../components/Encabezado';
 import ModalServicio from '../components/ModalServicio';
 import Boton from '../components/Boton';
@@ -85,6 +86,8 @@ function CambiarUsuario({ onClose }) {
 export default function Perfil() {
   const { usuario, sellos, salir, recompensa, canjes, elegirRecompensa, canjear, extra, cambioUsuarioHasta } = useAuth();
   const [aviso, setAviso] = useState('');
+  const [avisoLista, setAvisoLista] = useState('');
+  const nav = useNavigate();
   const [tab, setTab] = useState('pasaporte');
   const [modal, setModal] = useState(null); // foto | usuario | elegir | recompensa | extras
   const [confirmar, setConfirmar] = useState(null); // regalo que se está por elegir
@@ -101,28 +104,33 @@ export default function Perfil() {
   };
 
   // El regalo elegido queda fijo: el resto de la lista solo se consulta
-  const ListaRegalos = () =>
-    Object.entries(GRUPOS).map(([g, nombre]) => (
-      <div key={g} className="grupo">
-        <h3>{nombre}</h3>
-        {REGALOS.filter((r) => r.cat === g).map((r) => {
-          const es = r.id === recompensa, listo = completo(r);
-          return (
-            <div key={r.id} className={`premio ${es ? 'sel' : ''}`}>
-              <span>
-                <strong>{r.nombre}</strong>
-                <small>en {buscar(r.tienda).titulo}</small>
-                <small>{progreso(r).map(([k, a, n]) => `${a}/${n} ${CATEGORIAS[k].n.toLowerCase()}`).join(' · ')}</small>
-              </span>
-              {es ? <button className="ver" disabled>✓ Elegido</button>
-                : recompensa ? <button className="bloq" disabled>Bloqueado</button>
-                : listo ? <button className="sel-b" onClick={() => setConfirmar(r)}>Elegir</button>
-                : <button className="bloq" disabled>🔒 Faltan sellos</button>}
-            </div>
-          );
-        })}
-      </div>
-    ));
+  const irA = (ruta) => { setModal(null); nav(ruta); };
+  const ListaRegalos = () => (
+    <>
+      {avisoLista && <p className="ayuda" role="status">{avisoLista}</p>}
+      {Object.entries(GRUPOS).map(([g, nombre]) => (
+        <div key={g} className="grupo">
+          <h3>{nombre}</h3>
+          {REGALOS.filter((r) => r.cat === g).map((r) => {
+            const es = r.id === recompensa, listo = completo(r);
+            return (
+              <div key={r.id} className={`premio ${es ? 'sel' : ''}`}>
+                <span>
+                  <strong>{r.nombre}</strong>
+                  <small>en <Link to={`/app/lugar/${r.tienda}`} onClick={() => setModal(null)}>{buscar(r.tienda).titulo}</Link></small>
+                  <small>{progreso(r).map(([k, a, n]) => `${a}/${n} ${CATEGORIAS[k].n.toLowerCase()}`).join(' · ')}</small>
+                </span>
+                {es ? <button className="ver" onClick={() => setModal('recompensa')}>✓ Elegido</button>
+                  : recompensa ? <button className="bloq" onClick={() => setAvisoLista('Ya elegiste tu regalo y no puede cambiarse.')}>Bloqueado</button>
+                  : listo ? <button className="sel-b" onClick={() => setConfirmar(r)}>Elegir</button>
+                  : <button className="bloq" onClick={() => irA(r.cat === 'bolsa' ? '/app' : `/app?cat=${r.cat}`)}>🔒 Faltan sellos</button>}
+              </div>
+            );
+          })}
+        </div>
+      ))}
+    </>
+  );
 
   const ganados = REGALOS.filter((r) => yaCanjeado(r));
   const primero = sellos.length ? new Date(Math.min(...sellos.map((s) => s.fecha))) : null;

@@ -7,6 +7,9 @@ import { REGALOS, cumpleRegalo, extraLocal } from '../data/regalos';
 
 const DIAS_USUARIO = 30;
 const sinRed = (e) => !e?.estado; // api() solo lanza errores sin .estado cuando fetch no pudo conectar
+// Nombre de usuario válido: 3 a 30 caracteres y al menos una letra o número (no solo puntos o guiones)
+const USUARIO_OK = (n) => /^[\p{L}\p{N}._-]{3,30}$/u.test(n) && /[\p{L}\p{N}]/u.test(n);
+const MSG_USUARIO = 'El usuario debe tener de 3 a 30 caracteres (letras, números, punto o guion) y al menos una letra o número.';
 
 const Ctx = createContext(null);
 export const useAuth = () => useContext(Ctx);
@@ -119,9 +122,10 @@ export function AuthProvider({ children }) {
   }, [usuario?.usuario, vaciarCola, contarPend]); // eslint-disable-line
 
   const registrar = async ({ usuario: n, correo, clave }) => {
+    if (!USUARIO_OK(n.trim())) throw new Error(MSG_USUARIO);
     if (hayApi) return iniciarApi(await api('/auth/registro', { metodo: 'POST', cuerpo: { usuario: n, correo, clave } }));
     n = n.trim();
-    if (!n || !correo.trim() || clave.length < 4) throw new Error('Completa todos los campos (contraseña de mínimo 4 caracteres).');
+    if (!correo.trim() || clave.length < 8) throw new Error('Completa todos los campos (contraseña de mínimo 8 caracteres).');
     if (await obtener('usuarios', n.toLowerCase())) throw new Error('Ese nombre de usuario ya existe.');
     const u = { usuario: n.toLowerCase(), nombre: n, correo: correo.trim(), clave: await hash(clave), creado: Date.now() };
     await poner('usuarios', u);
@@ -236,7 +240,7 @@ export function AuthProvider({ children }) {
   const cambioUsuarioHasta = hayApi ? cambioApi : usuario?.cambioUsuario ? usuario.cambioUsuario + DIAS_USUARIO * 86400000 : null;
   const cambiarUsuario = async (nuevo) => {
     const n = nuevo.trim();
-    if (!/^[\p{L}\p{N}._-]{3,30}$/u.test(n)) throw new Error('El usuario debe tener de 3 a 30 caracteres (letras, números, punto o guion).');
+    if (!USUARIO_OK(n)) throw new Error(MSG_USUARIO);
     if (hayApi) {
       await api('/yo/usuario', { metodo: 'PUT', cuerpo: { usuario: n } });
       return cargarApi();
