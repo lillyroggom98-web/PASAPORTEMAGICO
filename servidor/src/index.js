@@ -76,7 +76,7 @@ app.post('/api/auth/registro', limite(15, 20), ruta(async (req, res) => {
   const usuario = nombre.toLowerCase();
   const correo = String(req.body.correo || '').trim().toLowerCase();
   const clave = String(req.body.clave || '');
-  if (!/^[\p{L}\p{N}._-]{3,30}$/u.test(nombre)) throw falla(400, 'El usuario debe tener de 3 a 30 caracteres (letras, números, punto o guion).');
+  if (!/^[\p{L}\p{N}._-]{3,30}$/u.test(nombre) || !/[\p{L}\p{N}]/u.test(nombre)) throw falla(400, 'El usuario debe tener de 3 a 30 caracteres (letras, números, punto o guion) y al menos una letra o número.');
   if (!correoValido(correo)) throw falla(400, 'Escribe un correo válido.');
   if (clave.length < 8) throw falla(400, 'La contraseña debe tener mínimo 8 caracteres.');
   const hash = await bcrypt.hash(clave, 12);
@@ -188,7 +188,7 @@ app.put('/api/yo', sesion, ruta(async (req, res) => {
 // Nombre de usuario: máximo un cambio cada 30 días, validado aquí con una sola sentencia atómica
 app.put('/api/yo/usuario', sesion, limite(10, 10), ruta(async (req, res) => {
   const nombre = String(req.body.usuario || '').trim();
-  if (!/^[\p{L}\p{N}._-]{3,30}$/u.test(nombre)) throw falla(400, 'El usuario debe tener de 3 a 30 caracteres (letras, números, punto o guion).');
+  if (!/^[\p{L}\p{N}._-]{3,30}$/u.test(nombre) || !/[\p{L}\p{N}]/u.test(nombre)) throw falla(400, 'El usuario debe tener de 3 a 30 caracteres (letras, números, punto o guion) y al menos una letra o número.');
   const nuevo = nombre.toLowerCase();
   const [[u]] = await pool.query('SELECT nombre_usuario, ultimo_cambio_usuario FROM usuario WHERE id_usuario = ?', [req.usuario.id]);
   if (u.nombre_usuario === nuevo) throw falla(400, 'Ese ya es tu nombre de usuario.');
