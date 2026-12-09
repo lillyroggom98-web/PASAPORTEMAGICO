@@ -33,13 +33,13 @@ export default function Acceso({ modo }) {
         <Campo etiqueta={reg ? 'Nombre de usuario' : 'Usuario'} placeholder="Nombre de usuario" value={f.usuario} onChange={cambia('usuario')} autoComplete="username" required />
         {reg && <Campo etiqueta="Correo" type="email" placeholder="Escribe tu correo" value={f.correo} onChange={cambia('correo')} autoComplete="email" required />}
         <Campo etiqueta="Contraseña" type="password" placeholder="Escribe tu contraseña" value={f.clave} onChange={cambia('clave')} autoComplete={reg ? 'new-password' : 'current-password'} required />
-        {!reg && <a className="olvide" href="#/login" onClick={(e) => { e.preventDefault(); alert('Función próximamente.'); }}>Olvidé mi contraseña</a>}
+        {!reg && <a className="olvide" href="#/login" onClick={(e) => { e.preventDefault(); alert('Función próximamente.'); }}></a>}
         {error && <p className="error" role="alert">{error}</p>}
         <Boton tipo="submit">{reg ? 'Comencemos' : 'Entrar'}</Boton>
       </form>
       <div className="o"><span>o</span></div>
-      <BotonSocial onClick={() => ir(() => entrarSocial('google'))}>{reg ? 'Regístrate con Google' : 'Iniciar sesión con Google'}</BotonSocial>
-      {!hayApi && <small className="demo">Modo demostración: las cuentas se guardan solo en este dispositivo.</small>}
+     
+      {!hayApi && <small className="demo"></small>}
       <Link className="enlace" to={reg ? '/login' : '/registro'} replace>{reg ? 'Ya tengo cuenta' : 'Crear cuenta'}</Link>
     </section>
   );
