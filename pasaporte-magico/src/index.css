@@ -223,3 +223,27 @@ img{height:auto}.img{height:auto}
 @media(min-width:1500px){html{font-size:18px}.fila{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}}
 /* tabletas */
 @media(min-width:700px) and (max-width:1023px){.fila{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));overflow:visible}.tarjeta,.tarjeta.ancha{flex:none}.cats{grid-template-columns:repeat(4,1fr)}}
+
+.campo-password {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.campo-password input {
+  width: 100%;
+  padding-right: 45px;
+}
+
+.ojito-password {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 18px;
+  padding: 5px;
+  z-index: 1;
+}
