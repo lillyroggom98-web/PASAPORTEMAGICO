@@ -55,5 +55,21 @@
         }
       ]
     }
+  ],
+  "screenshots": [
+    {
+      "src": "screenshots/escritorio.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Pasaporte Mágico en computadora"
+    },
+    {
+      "src": "screenshots/telefono.png",
+      "sizes": "540x960",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Pasaporte Mágico en teléfono"
+    }
   ]
 }
