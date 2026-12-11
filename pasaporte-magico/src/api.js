@@ -1,4 +1,4 @@
-// Cliente de la API (servidor/). Si VITE_API_URL no existe, la app usa solo IndexedDB.
+// Cliente de la API (servidor/). 
 const BASE = import.meta.env.VITE_API_URL;
 export const hayApi = Boolean(BASE);
 export const token = { get: () => localStorage.getItem('token'), set: (t) => localStorage.setItem('token', t), quitar: () => localStorage.removeItem('token') };

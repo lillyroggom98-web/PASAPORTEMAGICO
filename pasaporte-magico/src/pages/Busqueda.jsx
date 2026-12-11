@@ -6,7 +6,7 @@ import { CATEGORIAS, ESTADOS, LUGARES, PUEBLO } from '../data/lugares';
 import ImgLugar from '../components/ImgLugar';
 
 const norm = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-// Índice de búsqueda: nombre, descripción, categoría, servicios y productos del menú
+
 const INDICE = LUGARES.map((l) => ({
   l,
   txt: norm([l.titulo, l.nombre, l.desc, CATEGORIAS[l.cat].n, ...l.serv.flatMap((s) => [s.n, s.d || '', ...(s.items || [])])].join(' ')),
